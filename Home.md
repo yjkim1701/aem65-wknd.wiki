@@ -92,7 +92,9 @@ npm -v
 #### Visual Studio Code or equivalent IDE
 
 JCR 데이터를 import / export 할 수 있는 VS Code extension : 
+
 **VSCode AEM Sync** - Tool used throughout tutorial
+
 <img width="407" height="83" alt="image" src="https://github.com/user-attachments/assets/0d183650-5b3a-4407-a520-64dea625dc7d" />
 
 # AEM 설치
@@ -141,16 +143,28 @@ AEM 설치를 완료 한 후에 package manager로 이동하여 이전에 다운
 ### package manager
 http://localhost:4502/crx/packmgr/index.jsp
 
-<img width="1091" height="454" alt="image" src="https://github.com/user-attachments/assets/928a3d9b-6bcf-4463-b912-4d108c18bd44" />
+#### package upload
+
+<img width="1091" height="454" alt="image" src="https://github.com/user-attachments/assets/3088bf98-163f-4f69-a5fd-33e24c8401b9" />
+
+#### install 버튼 클릭
+
+<img width="1081" height="274" alt="image" src="https://github.com/user-attachments/assets/b6594e8c-1132-4e79-8a31-cd3cb00dfa59" />
+
+#### 설치 완료 화면
+
+<img width="1399" height="1110" alt="image" src="https://github.com/user-attachments/assets/c59e0a99-8820-4048-bd13-2cdef98f9a53" />
+
 
 Service Pack 설치에는 시간이 좀 걸리며 완료 되고 나면 Author를 한번 재 시작 해줍니다.
 
-설치 완료 후 AEM을 재 실행하여 다음과 같이 버전 번호를 확인합니다.
+설치 완료 후 AEM을 재실행하여 다음과 같이 버전 번호를 확인 합니다.
 
-1. AEM 로그인 후 우측 상단 바에서 ? 버튼 클릭
+1) AEM 로그인 후 우측 상단 바에서 ? 버튼 클릭
 <img width="330" height="93" alt="image" src="https://github.com/user-attachments/assets/8e36a053-beca-46ad-ba98-cfe6892519bb" />
-2. About Adobe Experience Manager 메뉴 선택하여 버전 확인
-<img width="698" height="355" alt="image" src="https://github.com/user-attachments/assets/ef764128-cfd1-4472-940f-18cdd8a51c00" />
+
+2) About Adobe Experience Manager 메뉴 선택하여 버전 확인
+<img width="694" height="353" alt="image" src="https://github.com/user-attachments/assets/9e935883-b560-49eb-92e1-ff403f11e364" />
 
 ## publish 설치
 publish의 경우에도 동일한 설치 과정으로 설치 합니다.
