@@ -253,3 +253,11 @@ local에 실행 중인 AEM을 중지합니다.
 author가 설치되어있는 경로로 이동하여 crx-quickstart 폴더를 삭제 해 줍니다.
 
 AEM과 Service pack을 설치하는 과정에 따라 재설치 해줍니다.
+
+# AEM log 확인 방법
+crx-quickstart/logs 폴더로 이동
+윈도우의 경우 git bash 등이 설치 되어있는 경우에는 tail 명령으로 확인 가능 만약 tail 명령을 수행 할 수 없을 경우에는 error.log파일을 열어서 확인 가능. 
+
+```
+tail -f error.log
+```
