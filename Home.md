@@ -32,7 +32,7 @@ Java HotSpot(TM) 64-Bit Server VM 18.9 (build 11.0.26+7-LTS-187, mixed mode)
 
 ```
 
-### Local AEM Author instance (6.5.14+)
+### Local AEM Author instance
 Software distribution > Adobe Experience Manager > quickstart로 검색
 
 **6.5.0 버전으로 다운로드**
@@ -41,9 +41,10 @@ Software distribution > Adobe Experience Manager > quickstart로 검색
 
 Software distribution > Adobe Experience Manager > servicepack으로 검색
 
-**AEM 6.5 Service Pack 24 으로 다운로드**
+**AEM 6.5 Service Pack 20 으로 다운로드**
 
-<img width="1043" height="527" alt="image" src="https://github.com/user-attachments/assets/56d49865-5625-4ca0-9223-99b1e87a2a04" />
+<img width="1144" height="574" alt="image" src="https://github.com/user-attachments/assets/d9912d2a-c28c-4b44-bec8-0d41e3028374" />
+
 
 ### Apache Maven (3.3.9 or newer)
 
