@@ -47,6 +47,25 @@ Software distribution > Adobe Experience Manager > servicepack으로 검색
 
 ### Apache Maven (3.3.9 or newer)
 
+#### Maven 설치 및 주의 사항
+> maven 사이트에서 다운로드 하여 설치 합니다. 설치 경로는 경로값에 한글 경로가 없는곳으로 지정합니다.
+> 또한 .m2폴더가 기본값은 사용자 디렉토리에 저장되는데, 윈도우의 경우 사용자 계정이 한글인 경우에 .m2 폴더가 한글이 포함되므로
+> maven 설정 파일인 settings.xml 의 localRepository 값을 변경하여 .m2폴더 경로를 바꿔줍니다.
+> settings.xml은 maven 설치 경로 하위에 /conf 에 있습니다.
+
+```
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+    
+	<localRepository>D://myMine/repository</localRepository>
+	<interactiveMode>true</interactiveMode>
+	<offline>false</offline>
+</settings>
+```
+
+
+#### 환경 변수 설정
 윈도우 환경 변수에 MVN_HOME 을 maven 설치 경로로 지정
 version 명령으로 아래와 같이 표시되는지 확인해야 하며 JDK 11으로 지정 되어있는지 함께 확인 필요
 
@@ -61,6 +80,10 @@ OS name: "mac os x", version: "26.2", arch: "aarch64", family: "mac"
 ```
 
 ### Node.js (LTS - Long-Term Support) , npm 6+ 이상 설치
+```
+node -v
+npm -v
+```
 
 ### Git
 최신버전을 설치 합니다.
@@ -69,7 +92,106 @@ OS name: "mac os x", version: "26.2", arch: "aarch64", family: "mac"
 
 JCR 데이터를 import / export 할 수 있는 VS Code extension : 
 **VSCode AEM Sync** - Tool used throughout tutorial
+<img width="407" height="83" alt="image" src="https://github.com/user-attachments/assets/0d183650-5b3a-4407-a520-64dea625dc7d" />
 
+# AEM 설치
+폴더 생성
 
+aem을 설치할 폴더를 생성합니다. author와 publish 폴더를 분리하여 생성하며 샘플 디렉토리 경로는 아래와 같습니다.
+```
+~/aem-sdk
+          /author
+          /publish
+```
+author에 publish 각각 폴더에 cq-quickstart-6.5.0.jar 파일을 복사합니다.
+
+## author 설치
+author폴더에 이동하여 복사한 cq-quickstart-6.5.0.jar파일을 다음과 같이 파일 이름을 변경합니다.
+그리고 제공 받은 license.properties 파일을 같은 경로에 복사합니다.
+```
+~/aem-sdk
+    /author
+        + aem-author-p4502.jar
+        + license.properties
+    /publish
+        + aem-publish-p4503.jar
+        + license.properties
+```
+파일 이름 규칙에 따라서 author라고 이름을 변경하면 author모드로 동작하고 p뒤에 숫자는 aem이 사용할 port 번호입니다. 관례적으로 author는 짝수, publish는 홀수를 사용하고 기본값은 author 4052, publish 4503입니다.
+
+이름을 변경한 후에 아래 명령으로 설치 합니다.
+
+```
+java -Xmx2048M -jar aem-author-p4502.jar -gui
+```
+실행 할때 옵션값에 대한 자세한 내용은 다음 링크를 참조 합니다.
+
+https://experienceleague.adobe.com/en/docs/experience-manager-65/content/implementing/deploying/deploying/custom-standalone-install#further-options-available-from-the-quickstart-file
+
+### 예시) 디버깅 하는 모드로 실행할 경우
+디버깅 port 30303
+```
+java -Xmx2048M -Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=30303 -jar aem-author-p4502.jar -gui -r"author,localdev"
+```
+
+## Service Pack 설치
+AEM 설치를 완료 한 후에 package manager로 이동하여 이전에 다운로드 받았던 Service pack package를 업로드 및 설치 합니다.
+
+### package manager
+http://localhost:4502/crx/packmgr/index.jsp
+
+<img width="1091" height="454" alt="image" src="https://github.com/user-attachments/assets/928a3d9b-6bcf-4463-b912-4d108c18bd44" />
+
+Service Pack 설치에는 시간이 좀 걸리며 완료 되고 나면 Author를 한번 재 시작 해줍니다.
+
+설치 완료 후 AEM을 재 실행하여 다음과 같이 버전 번호를 확인합니다.
+
+1. AEM 로그인 후 우측 상단 바에서 ? 버튼 클릭
+<img width="330" height="93" alt="image" src="https://github.com/user-attachments/assets/8e36a053-beca-46ad-ba98-cfe6892519bb" />
+2. About Adobe Experience Manager 메뉴 선택하여 버전 확인
+<img width="698" height="355" alt="image" src="https://github.com/user-attachments/assets/ef764128-cfd1-4472-940f-18cdd8a51c00" />
+
+## publish 설치
+publish의 경우에도 동일한 설치 과정으로 설치 합니다.
+
+# WKND Sample code 
+git repository
+[https://github.com/adobe/aem-guides-wknd](https://github.com/adobe/aem-guides-wknd)
+
+6.5버전을 위한 샘플 코드는 3.2.0 버전을 기준으로 셋팅합니다.
+[https://github.com/adobe/aem-guides-wknd/tree/aem-guides-wknd-3.2.0](https://github.com/adobe/aem-guides-wknd/tree/aem-guides-wknd-3.2.0)
+
+## git code clone하는 방법
+git clone 후 aem-guides-wknd-3.2.0 tag 버전으로 체크아웃하여 빌드 배포 합니다.
+
+```
+git clone https://github.com/adobe/aem-guides-wknd.git
+
+cd aem-guides-wknd
+
+git checkout tags/aem-guides-wknd-3.2.0
+
+mvn clean install -PautoInstallSinglePackage -Pclassic
+```
 ### git check tag
 <img width="706" height="331" alt="image" src="https://github.com/user-attachments/assets/877d250f-ba45-4d32-8263-3e7a29f6bba5" />
+
+
+## source code zip 파일로 다운로드 하는 방법
+[https://github.com/adobe/aem-guides-wknd/releases/tag/aem-guides-wknd-3.2.0](https://github.com/adobe/aem-guides-wknd/releases/tag/aem-guides-wknd-3.2.0)
+아래 경로에서 source code zip을 다운로드 하여 압축을 해제 합니다.
+<img width="1249" height="820" alt="image" src="https://github.com/user-attachments/assets/163039c4-85fe-44da-bffd-875fe108beb4" />
+
+## 빌드 배포 완료 화면
+<img width="882" height="505" alt="image" src="https://github.com/user-attachments/assets/09da9bed-ac92-4f71-9cf5-9a63c51a4015" />
+빌드 배포가 성공으로 끝나면 아래와 같은 화면이 보입니다.
+빌드가 실패한 경우엔 오류 메시지를 보고 조치를 해줍니다.
+
+자주 빈번하게 나타나는 빌드 실패 오류는 다음과 같습니다.
+1. 실패한 경우에는 주로 AEM이 실행 중이 아님.
+2. maven이 제대로 설치 되지 않음.
+3. jdk 버전이 맞지 않음
+
+배포가 성공적으로 완료 되면 AEM Site에 WKND사이트가 보이며 상세 페이지로 이동하여 Edit를 누르면 Author화면을 확인 할 수 있습니다.
+<img width="1148" height="761" alt="image" src="https://github.com/user-attachments/assets/d1484977-f5f4-4af0-b3d0-d400c70f9bce" />
+<img width="1813" height="1011" alt="image" src="https://github.com/user-attachments/assets/8d747a69-60b3-4008-b867-365d121ae4af" />
