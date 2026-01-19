@@ -161,7 +161,7 @@ git repository
 6.5버전을 위한 샘플 코드는 3.2.0 버전을 기준으로 셋팅합니다.
 [https://github.com/adobe/aem-guides-wknd/tree/aem-guides-wknd-3.2.0](https://github.com/adobe/aem-guides-wknd/tree/aem-guides-wknd-3.2.0)
 
-## git code clone하는 방법
+## 방법 1) git code clone하는 방법
 git clone 후 aem-guides-wknd-3.2.0 tag 버전으로 체크아웃하여 빌드 배포 합니다.
 
 ```
@@ -177,7 +177,7 @@ mvn clean install -PautoInstallSinglePackage -Pclassic
 <img width="706" height="331" alt="image" src="https://github.com/user-attachments/assets/877d250f-ba45-4d32-8263-3e7a29f6bba5" />
 
 
-## source code zip 파일로 다운로드 하는 방법
+## 방법 2) source code zip 파일로 다운로드 하는 방법
 [https://github.com/adobe/aem-guides-wknd/releases/tag/aem-guides-wknd-3.2.0](https://github.com/adobe/aem-guides-wknd/releases/tag/aem-guides-wknd-3.2.0)
 아래 경로에서 source code zip을 다운로드 하여 압축을 해제 합니다.
 <img width="1249" height="820" alt="image" src="https://github.com/user-attachments/assets/163039c4-85fe-44da-bffd-875fe108beb4" />
@@ -195,3 +195,40 @@ mvn clean install -PautoInstallSinglePackage -Pclassic
 배포가 성공적으로 완료 되면 AEM Site에 WKND사이트가 보이며 상세 페이지로 이동하여 Edit를 누르면 Author화면을 확인 할 수 있습니다.
 <img width="1148" height="761" alt="image" src="https://github.com/user-attachments/assets/d1484977-f5f4-4af0-b3d0-d400c70f9bce" />
 <img width="1813" height="1011" alt="image" src="https://github.com/user-attachments/assets/8d747a69-60b3-4008-b867-365d121ae4af" />
+
+# 소스 코드 디버깅 방법
+VS Code의 경우 .vscode 경로 하위에 launch.json 파일을 생성하고 다음 내용을 추가 합니다.
+
+```
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [{
+        "type": "java",
+        "name": "Debug (Attach author)",
+        "projectName": "sec.core",
+        "request": "attach",
+        "hostName": "localhost",
+        "port": 30303
+    },{
+        "type": "java",
+        "name": "Debug (Attach publish)",
+        "projectName": "sec.core",
+        "request": "attach",
+        "hostName": "localhost",
+        "port": 30304
+    }]
+}
+```
+<img width="1113" height="552" alt="image" src="https://github.com/user-attachments/assets/cf92b8c7-df30-4490-9946-a14b6b5e8485" />
+
+AEM을 debug모드로 실행합니다. address 뒤에 값이 remote debug port번호이며 launch.json의 지정한 port번호와 일치 시킵니다. -r 뒤의 값은 run mode 설정값이며 프로젝트 상황에 맞는 값을 입력합니다. 아래 예시는 author모드의 localdev 값을 가지는 run mode
+
+```
+java -Xmx2048M -Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=30303 -jar aem-author-p4502.jar -gui -r"author,localdev"
+```
+AEM 실행 후 Run Debug를 실행합니다. 그 후엔 java code등에서 break point를 지정하여 디버깅 합니다. (일반 자바와 동일)
+<img width="397" height="47" alt="image" src="https://github.com/user-attachments/assets/a723a600-21ab-47f0-833e-b1ccae503752" />
+
