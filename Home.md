@@ -247,3 +247,9 @@ java -Xmx2048M -Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_soc
 AEM 실행 후 Run Debug를 실행합니다. 그 후엔 java code등에서 break point를 지정하여 디버깅 합니다. (일반 자바와 동일)
 <img width="397" height="47" alt="image" src="https://github.com/user-attachments/assets/a723a600-21ab-47f0-833e-b1ccae503752" />
 
+# local에 설치한 AEM을 재 설치 하고 싶은 경우
+local에 실행 중인 AEM을 중지합니다.
+
+author가 설치되어있는 경로로 이동하여 crx-quickstart 폴더를 삭제 해 줍니다.
+
+AEM과 Service pack을 설치하는 과정에 따라 재설치 해줍니다.
